@@ -10,6 +10,8 @@ See [ROADMAP.md](ROADMAP.md) for what is done and what is planned.
 - Typed `OllamaClient`: list models, `generate`, `chat`, streaming variants, embeddings
 - Tokens-per-second statistics for every non-streamed generation
 - Clear `OllamaError` for unreachable servers and API errors
+- `llm-chat`: interactive streaming chat with `/system`, `/model`, `/undo`, `/retry`, `/save`, `/load`
+- Chat sessions persist as JSON and can be resumed (`llm-chat --load s.json --save s.json`)
 - Fully tested without a model, using an in-process fake Ollama server
 
 ## Install
@@ -34,6 +36,13 @@ for piece in client.stream_chat("llama3", [ChatMessage("user", "Hello!")]):
 
 vectors = client.embed("nomic-embed-text", ["first text", "second text"])
 ```
+
+### Chat CLI
+```bash
+llm-chat -m llama3 -s "You are a concise tutor" --save session.json
+llm-chat --load session.json --max-turns 10
+```
+Type `/help` inside the chat for all commands.
 
 ## Tests
 ```bash

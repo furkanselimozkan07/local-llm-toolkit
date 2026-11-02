@@ -8,8 +8,8 @@ without a running model.
 
 ## Backlog
 - [x] Project layout + typed Ollama HTTP client (generate, chat, streaming, embeddings)
-- [ ] Interactive CLI chat (`llm-chat`) with history, system prompt and `/commands`
-- [ ] Persist and resume chat sessions as JSON
+- [x] Interactive CLI chat (`llm-chat`) with history, system prompt and `/commands`
+- [x] Persist and resume chat sessions as JSON
 - [ ] Text chunking utilities (fixed size, overlap, sentence-aware)
 - [ ] Document loaders: `.txt`, `.md`, `.pdf`
 - [ ] Embedding helper with on-disk cache
@@ -29,6 +29,8 @@ without a running model.
 - [ ] GitHub Actions CI running pytest
 
 ## Changelog
+- 2026-11-02 — Added `llm-chat` CLI (`chat.py`): streaming chat loop with system prompt, `/commands`
+  (model, undo, retry, history, save/load), JSON session persistence and `--max-turns` window; 10 tests.
 - 2026-10-26 — Set up package layout (`src/llm_toolkit`, tests, pyproject, MIT license) and added
   `OllamaClient` with generate/chat/streaming/embeddings and tokens-per-second stats; 8 tests
   against an in-process fake Ollama server.
