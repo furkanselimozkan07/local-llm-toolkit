@@ -12,6 +12,7 @@ See [ROADMAP.md](ROADMAP.md) for what is done and what is planned.
 - Clear `OllamaError` for unreachable servers and API errors
 - `llm-chat`: interactive streaming chat with `/system`, `/model`, `/undo`, `/retry`, `/save`, `/load`
 - Chat sessions persist as JSON and can be resumed (`llm-chat --load s.json --save s.json`)
+- Text chunking for RAG (`fixed`, `sentence`, `recursive`) with character offsets back to the source
 - Fully tested without a model, using an in-process fake Ollama server
 
 ## Install
@@ -36,6 +37,17 @@ for piece in client.stream_chat("llama3", [ChatMessage("user", "Hello!")]):
 
 vectors = client.embed("nomic-embed-text", ["first text", "second text"])
 ```
+
+### Chunking
+```python
+from llm_toolkit.chunking import chunk_text
+
+for c in chunk_text(open("notes.md").read(), "recursive", chunk_size=800):
+    print(c.index, c.start, c.text[:40])
+```
+Strategies: `fixed` (window + character overlap), `sentence` (whole sentences, overlap in
+sentences) and `recursive` (paragraphs → lines → sentences → words). Design inspired by the
+splitters in [LangChain](https://github.com/langchain-ai/langchain); implementation is original.
 
 ### Chat CLI
 ```bash

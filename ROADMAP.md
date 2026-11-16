@@ -10,7 +10,7 @@ without a running model.
 - [x] Project layout + typed Ollama HTTP client (generate, chat, streaming, embeddings)
 - [x] Interactive CLI chat (`llm-chat`) with history, system prompt and `/commands`
 - [x] Persist and resume chat sessions as JSON
-- [ ] Text chunking utilities (fixed size, overlap, sentence-aware)
+- [x] Text chunking utilities (fixed size, overlap, sentence-aware)
 - [ ] Document loaders: `.txt`, `.md`, `.pdf`
 - [ ] Embedding helper with on-disk cache
 - [ ] Cosine-similarity vector store (pure Python/NumPy) with save/load
@@ -29,6 +29,8 @@ without a running model.
 - [ ] GitHub Actions CI running pytest
 
 ## Changelog
+- 2026-11-16 — Added `chunking.py`: fixed-window, sentence-aware and recursive (paragraph → line → sentence → word) chunkers
+  returning `Chunk` objects with source offsets; 10 tests.
 - 2026-11-02 — Added `llm-chat` CLI (`chat.py`): streaming chat loop with system prompt, `/commands`
   (model, undo, retry, history, save/load), JSON session persistence and `--max-turns` window; 10 tests.
 - 2026-10-26 — Set up package layout (`src/llm_toolkit`, tests, pyproject, MIT license) and added
