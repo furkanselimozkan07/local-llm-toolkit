@@ -13,6 +13,7 @@ See [ROADMAP.md](ROADMAP.md) for what is done and what is planned.
 - `llm-chat`: interactive streaming chat with `/system`, `/model`, `/undo`, `/retry`, `/save`, `/load`
 - Chat sessions persist as JSON and can be resumed (`llm-chat --load s.json --save s.json`)
 - Text chunking for RAG (`fixed`, `sentence`, `recursive`) with character offsets back to the source
+- Document loaders for RAG: `.txt`, `.md` (front matter stripped, title detected) and `.pdf` (per page, needs `pypdf`)
 - Fully tested without a model, using an in-process fake Ollama server
 
 ## Install
@@ -48,6 +49,16 @@ for c in chunk_text(open("notes.md").read(), "recursive", chunk_size=800):
 Strategies: `fixed` (window + character overlap), `sentence` (whole sentences, overlap in
 sentences) and `recursive` (paragraphs → lines → sentences → words). Design inspired by the
 splitters in [LangChain](https://github.com/langchain-ai/langchain); implementation is original.
+
+### Document loaders
+```python
+from llm_toolkit.loaders import load_directory, load_file
+
+docs = load_directory("notes/")          # .txt / .md / .pdf, recursive, hidden dirs skipped
+for d in load_file("lecture.pdf"):       # one Document per PDF page
+    print(d.metadata["source"], d.metadata["page"], d.text[:60])
+```
+PDF support: `pip install -e ".[pdf]"`. Text files fall back from UTF-8 to Windows-1254 (Turkish).
 
 ### Chat CLI
 ```bash
