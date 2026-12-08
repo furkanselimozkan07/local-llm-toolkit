@@ -12,7 +12,7 @@ without a running model.
 - [x] Persist and resume chat sessions as JSON
 - [x] Text chunking utilities (fixed size, overlap, sentence-aware)
 - [x] Document loaders: `.txt`, `.md`, `.pdf`
-- [ ] Embedding helper with on-disk cache
+- [x] Embedding helper with on-disk cache
 - [ ] Cosine-similarity vector store (pure Python/NumPy) with save/load
 - [ ] RAG pipeline: index a folder, retrieve top-k, build the prompt
 - [ ] `llm-rag` CLI: `index` and `ask` commands with source citations
@@ -29,6 +29,7 @@ without a running model.
 - [ ] GitHub Actions CI running pytest
 
 ## Changelog
+- 2026-12-08 — Added `embeddings.py`: SQLite-backed `EmbeddingCache` (float32, keyed by model+text hash) and `CachedEmbedder` that batches only cache misses, dedupes inputs and preserves order; 8 tests.
 - 2026-11-29 — Added `loaders.py`: `.txt`/`.md`/`.pdf` loaders (pypdf optional) with per-page PDF metadata, Markdown front-matter stripping + title, Turkish cp1254 fallback and recursive directory loading; 12 tests.
 - 2026-11-16 — Added `chunking.py`: fixed-window, sentence-aware and recursive (paragraph → line → sentence → word) chunkers
   returning `Chunk` objects with source offsets; 10 tests.

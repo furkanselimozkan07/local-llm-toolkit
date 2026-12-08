@@ -14,6 +14,7 @@ See [ROADMAP.md](ROADMAP.md) for what is done and what is planned.
 - Chat sessions persist as JSON and can be resumed (`llm-chat --load s.json --save s.json`)
 - Text chunking for RAG (`fixed`, `sentence`, `recursive`) with character offsets back to the source
 - Document loaders for RAG: `.txt`, `.md` (front matter stripped, title detected) and `.pdf` (per page, needs `pypdf`)
+- Embedding helper with a persistent SQLite cache (`CachedEmbedder`): re-indexing only embeds new or changed text
 - Fully tested without a model, using an in-process fake Ollama server
 
 ## Install
